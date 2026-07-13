@@ -1,0 +1,4 @@
+interface:
+  display_name: "iPhone Control"
+  short_description: "Control a paired iPhone through Mirroring"
+  default_prompt: "Use $iphone-control to safely navigate my mirrored iPhone."

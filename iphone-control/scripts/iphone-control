@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+source="$script_dir/iphone_control.swift"
+cache_root="${IPHONE_CONTROL_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/iphone-control}"
+binary="$cache_root/iphone-control"
+
+mkdir -p "$cache_root"
+if [[ ! -x "$binary" || "$source" -nt "$binary" ]]; then
+  swiftc -O "$source" -o "$binary"
+fi
+exec "$binary" "$@"
